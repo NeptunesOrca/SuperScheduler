@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 import copy
 
-from time_management import serialize_datetime_or_none, parse_datetime_or_none, parse_datetime
+from time_management import serialize_datetime_or_none, parse_datetime_or_none, parse_datetime, increment_datetime, TimeUnits
 from recurrence import Recurrence, serialize_recurrence_or_none, deserialize_recurrence_or_none
 
 @dataclass
@@ -43,7 +43,7 @@ class TaskItem:
             oldRecurrance = self.recurrence
             copied.recurrence = Recurrence(oldRecurrance.end+timedelta(days=1), oldRecurrance.duration)
             if self.due is not None:
-                copied.due = self.due + self.recurrence.duration
+                copied.due = increment_datetime(self.due, self.recurrence.duration, oldRecurrance.units)
         return copied
 
     @classmethod
