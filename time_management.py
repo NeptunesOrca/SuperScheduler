@@ -20,8 +20,9 @@ def guess_unit(total_seconds) -> tuple[TimeUnits, float]:
     return (TimeUnits.SECONDS, total_seconds)
     
 
-def increment_datetime(dt: datetime, amount: int | float, unit: TimeUnits) -> datetime:
+def increment_datetime(dt: datetime, amount: int, unit: TimeUnits) -> datetime:
     """Increment a datetime by a specified amount of time units."""
+
     if unit == TimeUnits.SECONDS:
         return dt + timedelta(seconds=amount)
     elif unit == TimeUnits.MINUTES:
@@ -33,7 +34,6 @@ def increment_datetime(dt: datetime, amount: int | float, unit: TimeUnits) -> da
     elif unit == TimeUnits.WEEKS:
         return dt + timedelta(weeks=amount)
     elif unit == TimeUnits.MONTHS:
-        # Approximate months as 30 days
         months = dt.month + amount
         return dt.replace(month=months)
     elif unit == TimeUnits.YEARS:
