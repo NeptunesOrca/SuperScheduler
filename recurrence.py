@@ -2,10 +2,10 @@ from datetime import datetime, timedelta
 from time_management import parse_datetime, TimeUnits, increment_datetime, guess_unit
 
 class Recurrence:
-    def __init__(self, date : datetime, duration : float, useDateAsStart : bool = True, units=TimeUnits.DAYS):
+    def __init__(self, date : datetime, duration : int, useDateAsStart : bool = True, units=TimeUnits.DAYS):
         self.start : datetime
         self.end : datetime
-        self.duration = duration
+        self.duration :int = duration
         self.units : TimeUnits = units
         if useDateAsStart:
             self.start = date
@@ -17,7 +17,7 @@ class Recurrence:
     def isExpired(self) -> bool:
         return datetime.now() > self.end
 
-    def editDuration(self, new_duration : float, keepStartDate : bool = True):
+    def editDuration(self, new_duration : int, keepStartDate : bool = True):
         self.duration = new_duration
         if keepStartDate:
             self.end = increment_datetime(self.start, self.duration, self.units)
