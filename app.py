@@ -520,19 +520,18 @@ class ScheduleCanvas(wx.ScrolledWindow):
 
         label = now.strftime("%H:%M")
         label_width, label_height = dc.GetTextExtent(label)
-        label_x : int = int(x_start + (self.day_width - label_width) / 2)
+        label_x : int = int(x_end-12-label_width)
         label_y : int = int(y - label_height - 4)
 
         dc.SetBrush(wx.Brush(wx.Colour(255, 255, 255, 220)))
         dc.SetPen(wx.Pen(wx.Colour(DEFAULT_TEXT), 1))
-        dc.DrawRectangle(label_x - 4, label_y - 2, label_width + 8, label_height + 4)
+        dc.DrawRectangle(label_x-4, label_y - 2, label_width+12, label_height + 4)
         dc.SetFont(wx.Font(8, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
         dc.SetTextForeground(wx.Colour(DEFAULT_TEXT))
         dc.DrawText(label, label_x, label_y)
 
     def on_timer(self, _event: wx.TimerEvent) -> None:
         self.Refresh()
-
 
 class MonthCalendarCanvas(wx.ScrolledWindow):
     def __init__(
