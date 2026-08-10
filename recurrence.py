@@ -35,7 +35,7 @@ class Recurrence:
             date =     parse_datetime(payload["start"]),
             duration =  payload.get("duration", 0),
             useDateAsStart = True, # always use date as start for serialization, deserialization always stores it in the same way
-            units = TimeUnits(payload.get("units", TimeUnits.SECONDS.value)) # if units aren't saved, then assume seconds as it was saved before units existed
+            units = TimeUnits[payload.get("units", TimeUnits.SECONDS.name)] # if units aren't saved, then assume seconds as it was saved before units existed
         )
     
     def to_dict(self) -> dict:
@@ -43,7 +43,7 @@ class Recurrence:
         return {
             "start" : self.start.isoformat(),
             "duration": int(self.duration),
-            "units": self.units
+            "units": self.units.name
         }
 
 def serialize_recurrence_or_none(value : Recurrence | None):
