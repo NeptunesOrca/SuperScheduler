@@ -92,6 +92,10 @@ class ScheduleCanvas(wx.ScrolledWindow):
         self.Bind(wx.EVT_LEFT_UP, self.on_left_up)
         self.Bind(wx.EVT_MOTION, self.on_motion)
         self.Bind(wx.EVT_RIGHT_DOWN, self.on_right_down)
+        # Current time indicator
+        self.current_time_timer = wx.Timer(self)
+        self.Bind(wx.EVT_TIMER, self.on_timer, self.current_time_timer)
+        self.current_time_timer.Start(60000)
         # Drag State
         self.pending_drag_event: ScheduleEvent | None = None
         self.pending_drag_mode = MODE_NA
@@ -394,6 +398,7 @@ class ScheduleCanvas(wx.ScrolledWindow):
         self.draw_grid(dc)
         self.draw_events(dc)
         self.draw_task_preview(dc)
+        self.draw_current_time_line(dc)
 
     def draw_headers(self, dc: wx.DC) -> None:
         dc.SetPen(wx.Pen(wx.Colour("#d7dbe3"), 1))
@@ -495,6 +500,38 @@ class ScheduleCanvas(wx.ScrolledWindow):
 
         dc.SetFont(meta_font)
         dc.DrawText(duration_text, x + 8, y + 23)
+
+    def draw_current_time_line(self, dc: wx.DC) -> None:
+        now = datetime.now()
+        if now.date() < self.week_start or now.date() >= self.week_start + timedelta(days=7):
+            return
+
+        day_index = (now.date() - self.week_start).days
+        if day_index < 0 or day_index > 6:
+            return
+
+        minutes_from_midnight = now.hour * 60 + now.minute
+        y : int = int(self.header_height + (minutes_from_midnight / 60.0) * self.row_height)
+        x_start = self.time_width + day_index * self.day_width
+        x_end = x_start + self.day_width
+
+        dc.SetPen(wx.Pen(wx.Colour(DEFAULT_TEXT), 1))
+        dc.DrawLine(x_start, y, x_end, y)
+
+        label = now.strftime("%H:%M")
+        label_width, label_height = dc.GetTextExtent(label)
+        label_x : int = int(x_start + (self.day_width - label_width) / 2)
+        label_y : int = int(y - label_height - 4)
+
+        dc.SetBrush(wx.Brush(wx.Colour(255, 255, 255, 220)))
+        dc.SetPen(wx.Pen(wx.Colour(DEFAULT_TEXT), 1))
+        dc.DrawRectangle(label_x - 4, label_y - 2, label_width + 8, label_height + 4)
+        dc.SetFont(wx.Font(8, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
+        dc.SetTextForeground(wx.Colour(DEFAULT_TEXT))
+        dc.DrawText(label, label_x, label_y)
+
+    def on_timer(self, _event: wx.TimerEvent) -> None:
+        self.Refresh()
 
 
 class MonthCalendarCanvas(wx.ScrolledWindow):
