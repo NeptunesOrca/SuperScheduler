@@ -151,7 +151,11 @@ class ScheduleCanvas(wx.Panel):
         event.Skip()
 
     def update_virtual_size(self) -> None:
-        available_width = max(self.GetClientSize().width - self.time_width, 0)
+        scrollbar_width = 0
+        if self.grid_panel.HasScrollbar(wx.VERTICAL):
+            scrollbar_width =  wx.SystemSettings.GetMetric(wx.SYS_VSCROLL_X)or 16
+
+        available_width = max(self.GetClientSize().width - self.time_width - scrollbar_width, 0)
         self.day_width = max(80, available_width // 7)
         self.grid_panel.SetVirtualSize(wx.Size(self.time_width + self.day_width * 7, self.row_height * 24 + 12))
 
