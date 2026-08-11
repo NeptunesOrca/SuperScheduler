@@ -109,7 +109,7 @@ class ScheduleCanvas(wx.Panel):
         self.edge_margin = 8
         self.snap_minutes = 15
         self.min_duration_minutes = 15
-        # Sub-panels
+        # Layout
         self.header_panel = wx.Panel(self, style=wx.BORDER_NONE)
         self.header_panel.SetBackgroundStyle(wx.BG_STYLE_PAINT)
         self.grid_panel = wx.ScrolledWindow(self, style=wx.BORDER_NONE | wx.VSCROLL | wx.HSCROLL)
