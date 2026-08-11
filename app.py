@@ -60,7 +60,7 @@ GOOGLE_LINKED_EVENT_BORDER = STANDARD_YELLOW_DARK
 #PRIORITY_EVENT_FILL = STANDARD_EVENT_FILL
 #PRIORITY_EVENT_BORDER = STANDARD_PURPLE_DARK
 
-class ScheduleCanvas(wx.ScrolledWindow):
+class ScheduleCanvas(wx.Panel):
     def __init__(
         self,
         parent: wx.Window,
@@ -71,10 +71,8 @@ class ScheduleCanvas(wx.ScrolledWindow):
         on_copy_event: Callable[[ScheduleEvent], None],
         on_paste_event: Callable[[datetime], None],
     ):
-        super().__init__(parent, style=wx.BORDER_NONE | wx.VSCROLL | wx.HSCROLL)
-        # Window Settings
+        super().__init__(parent, style=wx.BORDER_NONE)
         self.SetBackgroundStyle(wx.BG_STYLE_PAINT)
-        self.SetScrollRate(10, 10)
         # Event State
         self.week_start = start_of_week()
         self.events: list[ScheduleEvent] = []
@@ -84,14 +82,6 @@ class ScheduleCanvas(wx.ScrolledWindow):
         self.preview_day_index: int = 0
         self.preview_start_minutes: int = 0
         self.preview_duration_minutes: int = 60
-        # Controls
-        self.Bind(wx.EVT_PAINT, self.on_paint)
-        self.Bind(wx.EVT_SIZE, self.on_size)
-        self.Bind(wx.EVT_LEFT_DCLICK, self.on_double_click)
-        self.Bind(wx.EVT_LEFT_DOWN, self.on_left_down)
-        self.Bind(wx.EVT_LEFT_UP, self.on_left_up)
-        self.Bind(wx.EVT_MOTION, self.on_motion)
-        self.Bind(wx.EVT_RIGHT_DOWN, self.on_right_down)
         # Current time indicator
         self.current_time_timer = wx.Timer(self)
         self.Bind(wx.EVT_TIMER, self.on_timer, self.current_time_timer)
@@ -119,6 +109,27 @@ class ScheduleCanvas(wx.ScrolledWindow):
         self.edge_margin = 8
         self.snap_minutes = 15
         self.min_duration_minutes = 15
+        # Layout
+        self.header_panel = wx.Panel(self, style=wx.BORDER_NONE)
+        self.header_panel.SetBackgroundStyle(wx.BG_STYLE_PAINT)
+        self.grid_panel = wx.ScrolledWindow(self, style=wx.BORDER_NONE | wx.VSCROLL | wx.HSCROLL)
+        self.grid_panel.SetBackgroundStyle(wx.BG_STYLE_PAINT)
+        self.grid_panel.SetScrollRate(10, 10)
+        self.header_panel.Bind(wx.EVT_PAINT, self.on_header_paint)
+        self.grid_panel.Bind(wx.EVT_PAINT, self.on_grid_paint)
+        self.grid_panel.Bind(wx.EVT_SIZE, self.on_size)
+        self.grid_panel.Bind(wx.EVT_SCROLLWIN, self.on_scroll)
+        self.grid_panel.Bind(wx.EVT_LEFT_DCLICK, self.on_double_click)
+        self.grid_panel.Bind(wx.EVT_LEFT_DOWN, self.on_left_down)
+        self.grid_panel.Bind(wx.EVT_LEFT_UP, self.on_left_up)
+        self.grid_panel.Bind(wx.EVT_MOTION, self.on_motion)
+        self.grid_panel.Bind(wx.EVT_RIGHT_DOWN, self.on_right_down)
+        layout = wx.BoxSizer(wx.VERTICAL)
+        layout.Add(self.header_panel, 0, wx.EXPAND)
+        layout.Add(self.grid_panel, 1, wx.EXPAND)
+        self.SetSizer(layout)
+        self.header_panel.SetMinSize(wx.Size(-1, self.header_height))
+
 
     def set_week(self, week_start: date) -> None:
         self.week_start = week_start
@@ -131,26 +142,35 @@ class ScheduleCanvas(wx.ScrolledWindow):
 
     def on_size(self, event: wx.SizeEvent) -> None:
         self.update_virtual_size()
-        self.Refresh()
+        self.grid_panel.Refresh()
+        self.header_panel.Refresh()
+        event.Skip()
+
+    def on_scroll(self, event: wx.ScrollWinEvent) -> None:
+        self.header_panel.Refresh()
         event.Skip()
 
     def update_virtual_size(self) -> None:
-        available_width = max(self.GetClientSize().width - self.time_width, 0)
+        scrollbar_width = 0
+        if self.grid_panel.HasScrollbar(wx.VERTICAL):
+            scrollbar_width =  wx.SystemSettings.GetMetric(wx.SYS_VSCROLL_X)or 16
+
+        available_width = max(self.GetClientSize().width - self.time_width - scrollbar_width, 0)
         self.day_width = max(80, available_width // 7)
-        self.SetVirtualSize((self.time_width + self.day_width * 7, self.header_height + self.row_height * 24 + 12))
+        self.grid_panel.SetVirtualSize(wx.Size(self.time_width + self.day_width * 7, self.row_height * 24 + 12))
 
     def on_double_click(self, event: wx.MouseEvent) -> None:
-        x, y = self.CalcUnscrolledPosition(event.GetPosition())
+        x, y = self.grid_panel.CalcUnscrolledPosition(event.GetPosition())
         selected_event = self.hit_test_event(x, y)
         if selected_event:
             self.clear_drag_state()
             self.on_edit_event(selected_event)
             return
 
-        if x < self.time_width or y < self.header_height:
+        if x < self.time_width:
             return
         day_index = min(6, max(0, (x - self.time_width) // self.day_width))
-        hour = min(23, max(0, (y - self.header_height) // self.row_height))
+        hour = min(23, max(0, y // self.row_height))
         self.on_new_event(self.week_start + timedelta(days=day_index), hour, 0, "New Event")
 
     def hit_test_event(self, x: int, y: int) -> ScheduleEvent | None:
@@ -168,7 +188,7 @@ class ScheduleCanvas(wx.ScrolledWindow):
         return None
 
     def on_left_down(self, event: wx.MouseEvent) -> None:
-        x, y = self.CalcUnscrolledPosition(event.GetPosition())
+        x, y = self.grid_panel.CalcUnscrolledPosition(event.GetPosition())
         hit_result = self.hit_test_event_part(x, y)
         if hit_result:
             self.selected_event, mode = hit_result
@@ -186,7 +206,7 @@ class ScheduleCanvas(wx.ScrolledWindow):
         event.Skip()
 
     def on_motion(self, event: wx.MouseEvent) -> None:
-        x, y = self.CalcUnscrolledPosition(event.GetPosition())
+        x, y = self.grid_panel.CalcUnscrolledPosition(event.GetPosition())
         if self.pending_drag_event and event.LeftIsDown():
             self.maybe_start_drag(x, y)
             if self.drag_started:
@@ -200,19 +220,19 @@ class ScheduleCanvas(wx.ScrolledWindow):
     def set_task_preview(self, task: TaskItem | None, screen_pos: wx.Point | None) -> None:
         if task is None or screen_pos is None:
             self.preview_task = None
-            self.Refresh()
+            self.grid_panel.Refresh()
             return
 
-        client_pt = self.ScreenToClient(screen_pos)
-        if not self.GetClientRect().Contains(client_pt):
+        client_pt = self.grid_panel.ScreenToClient(screen_pos)
+        if not self.grid_panel.GetClientRect().Contains(client_pt):
             self.preview_task = None
-            self.Refresh()
+            self.grid_panel.Refresh()
             return
 
-        x, y = self.CalcUnscrolledPosition(client_pt)
-        if x < self.time_width or y < self.header_height:
+        x, y = self.grid_panel.CalcUnscrolledPosition(client_pt)
+        if x < self.time_width:
             self.preview_task = None
-            self.Refresh()
+            self.grid_panel.Refresh()
             return
 
         self.preview_task = task
@@ -222,7 +242,9 @@ class ScheduleCanvas(wx.ScrolledWindow):
 
     def on_left_up(self, event: wx.MouseEvent) -> None:
         if self.drag_started and self.pending_drag_event and self.drag_original_start and self.drag_original_end:
-            if self.HasCapture():
+            if self.grid_panel.HasCapture():
+                self.grid_panel.ReleaseMouse()
+            elif self.HasCapture():
                 self.ReleaseMouse()
             selected_event = self.pending_drag_event
             original_start = self.drag_original_start
@@ -239,10 +261,12 @@ class ScheduleCanvas(wx.ScrolledWindow):
         event.Skip()
 
     def on_right_down(self, event: wx.MouseEvent) -> None:
-        x, y = self.CalcUnscrolledPosition(event.GetPosition())
+        x, y = self.grid_panel.CalcUnscrolledPosition(event.GetPosition())
         selected_event = self.hit_test_event(x, y)
 
-        if self.HasCapture():
+        if self.grid_panel.HasCapture():
+            self.grid_panel.ReleaseMouse()
+        elif self.HasCapture():
             self.ReleaseMouse()
         self.clear_drag_state()
 
@@ -283,8 +307,8 @@ class ScheduleCanvas(wx.ScrolledWindow):
         if abs(x - start_x) < 4 and abs(y - start_y) < 4:
             return
         self.drag_started = True
-        if not self.HasCapture():
-            self.CaptureMouse()
+        if not self.grid_panel.HasCapture():
+            self.grid_panel.CaptureMouse()
 
     def update_drag_preview(self, x: int, y: int) -> None:
         if not self.pending_drag_event or not self.drag_original_start or not self.drag_original_end:
@@ -339,7 +363,7 @@ class ScheduleCanvas(wx.ScrolledWindow):
         return min(6, max(0, (x - self.time_width) // self.day_width))
 
     def minutes_from_y(self, y: int) -> int:
-        raw_minutes = int((y - self.header_height) / self.row_height * 60)
+        raw_minutes = int((y) / self.row_height * 60)
         return min(24 * 60, max(0, raw_minutes))
 
     def snap_to_grid(self, minutes: int) -> int:
@@ -374,7 +398,7 @@ class ScheduleCanvas(wx.ScrolledWindow):
             minutes_from_midnight = event.start.hour * 60 + event.start.minute
             duration_minutes = max(30, int((event.end - event.start).total_seconds() // 60))
             x = self.time_width + day_index * self.day_width + 6
-            y = self.header_height + int(minutes_from_midnight / 60 * self.row_height) + 3
+            y = int(minutes_from_midnight / 60 * self.row_height) + 3
             width = self.day_width - 12
             height = max(28, int(duration_minutes / 60 * self.row_height) - 6)
             event_rects.append((wx.Rect(x, y, width, height), event))
@@ -382,19 +406,32 @@ class ScheduleCanvas(wx.ScrolledWindow):
         return event_rects
 
     def paste_event(self):
-        (x,y) = self.ScreenToClient(wx.GetMousePosition())
+        client_pos = self.grid_panel.ScreenToClient(wx.GetMousePosition())
+        if not self.grid_panel.GetClientRect().Contains(client_pos):
+            return
+        x, y = self.grid_panel.CalcUnscrolledPosition(client_pos)
         day_index = self.day_index_from_x(x)
         minute = self.minutes_from_y(y)
         start_time = self.datetime_from_grid(day_index, minute)
         self.on_paste_event(start_time)
 
-    def on_paint(self, _event: wx.PaintEvent) -> None:
-        dc = wx.AutoBufferedPaintDC(self)
-        self.PrepareDC(dc)
+    def on_header_paint(self, _event: wx.PaintEvent) -> None:
+        dc = wx.AutoBufferedPaintDC(self.header_panel)
         dc.SetBackground(wx.Brush(wx.Colour(BACKGROUND_COLOUR)))
         dc.Clear()
 
+        scroll_x = self.grid_panel.GetScrollPos(wx.HORIZONTAL)
+        scroll_pixels = self.grid_panel.GetScrollPixelsPerUnit()
+        pixels_per_unit = scroll_pixels[0] if isinstance(scroll_pixels, tuple) else scroll_pixels.GetWidth()
+        dc.SetDeviceOrigin(-scroll_x * pixels_per_unit, 0)
         self.draw_headers(dc)
+
+    def on_grid_paint(self, _event: wx.PaintEvent) -> None:
+        dc = wx.AutoBufferedPaintDC(self.grid_panel)
+        self.grid_panel.PrepareDC(dc)
+        dc.SetBackground(wx.Brush(wx.Colour(BACKGROUND_COLOUR)))
+        dc.Clear()
+
         self.draw_grid(dc)
         self.draw_events(dc)
         self.draw_task_preview(dc)
@@ -424,17 +461,17 @@ class ScheduleCanvas(wx.ScrolledWindow):
         dc.SetTextForeground(wx.Colour("#717887"))
 
         for hour in range(25):
-            y = self.header_height + hour * self.row_height
+            y = hour * self.row_height
             dc.SetPen(wx.Pen(wx.Colour("#e2e5eb"), 1))
             dc.DrawLine(self.time_width, y, self.time_width + self.day_width * 7, y)
             if hour < 24:
                 dc.DrawText(f"{hour:02d}:00", 16, y + 6)
 
         dc.SetPen(wx.Pen(wx.Colour("#d7dbe3"), 1))
-        dc.DrawLine(self.time_width, 0, self.time_width, self.header_height + self.row_height * 24)
+        dc.DrawLine(self.time_width, 0, self.time_width, self.row_height * 24)
         for day_index in range(8):
             x = self.time_width + day_index * self.day_width
-            dc.DrawLine(x, self.header_height, x, self.header_height + self.row_height * 24)
+            dc.DrawLine(x, 0, x, self.row_height * 24)
 
     def draw_events(self, dc: wx.DC) -> None:
         title_font = wx.Font(8, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
@@ -479,7 +516,7 @@ class ScheduleCanvas(wx.ScrolledWindow):
         width = self.day_width - 12
         height = max(40, int(self.row_height) - 6)
         x = self.time_width + self.preview_day_index * self.day_width + 6
-        y = self.header_height + int(self.preview_start_minutes / 60 * self.row_height) + 3
+        y = int(self.preview_start_minutes / 60 * self.row_height) + 3
         label_text = self.preview_task.title
         duration_text = f"{self.preview_duration_minutes} min"
 
@@ -511,7 +548,7 @@ class ScheduleCanvas(wx.ScrolledWindow):
             return
 
         minutes_from_midnight = now.hour * 60 + now.minute
-        y : int = int(self.header_height + (minutes_from_midnight / 60.0) * self.row_height)
+        y : int = int((minutes_from_midnight / 60.0) * self.row_height)
         x_start = self.time_width + day_index * self.day_width
         x_end = x_start + self.day_width
 
@@ -531,7 +568,8 @@ class ScheduleCanvas(wx.ScrolledWindow):
         dc.DrawText(label, label_x, label_y)
 
     def on_timer(self, _event: wx.TimerEvent) -> None:
-        self.Refresh()
+        self.grid_panel.Refresh()
+        self.header_panel.Refresh()
 
 class MonthCalendarCanvas(wx.ScrolledWindow):
     def __init__(
@@ -580,7 +618,7 @@ class MonthCalendarCanvas(wx.ScrolledWindow):
         available_width = max(self.GetClientSize().width, 0)
         self.cell_width = max(118, available_width // 7)
         self.cell_height = max(96, (max(self.GetClientSize().height, 620) - self.header_height) // 6)
-        self.SetVirtualSize((self.cell_width * 7, self.header_height + self.cell_height * 6))
+        self.SetVirtualSize(wx.Size(self.cell_width * 7, self.header_height + self.cell_height * 6))
 
     def on_left_down(self, event: wx.MouseEvent) -> None:
         x, y = self.CalcUnscrolledPosition(event.GetPosition())
@@ -843,7 +881,7 @@ class TaskPanel(wx.Panel):
         try:
             if self.task_list.HasCapture():
                 self.task_list.ReleaseMouse()
-        except wx.wxAssertionError:
+        except Exception:
             pass
         event.Skip()
 
@@ -1245,11 +1283,11 @@ class SchedulerFrame(wx.Frame):
         if not self.schedule.IsShown():
             return
 
-        schedule_pos = self.schedule.ScreenToClient(screen_pos)
-        if not self.schedule.GetClientRect().Contains(schedule_pos):
+        grid_pos = self.schedule.grid_panel.ScreenToClient(screen_pos)
+        if not self.schedule.grid_panel.GetClientRect().Contains(grid_pos):
             return
 
-        unscrolled_pos = self.schedule.CalcUnscrolledPosition(schedule_pos)
+        unscrolled_pos = self.schedule.grid_panel.CalcUnscrolledPosition(grid_pos)
         day_index = self.schedule.day_index_from_x(unscrolled_pos.x)
         minutes = self.schedule.minutes_from_y(unscrolled_pos.y)
         hour = minutes_to_hour(minutes)
@@ -1379,9 +1417,12 @@ class SchedulerFrame(wx.Frame):
                 return
             # Ctrl+V: paste (duplicate)
             if keycode in (ord("V"), ord("v")):
-                (x,y) = wx.GetMousePosition()
-                day = self.schedule.day_index_from_x(x - self.schedule.GetScreenPosition().x)
-                minutes = self.schedule.minutes_from_y(y - self.schedule.GetScreenPosition().y)
+                grid_pos = self.schedule.grid_panel.ScreenToClient(wx.GetMousePosition())
+                if not self.schedule.grid_panel.GetClientRect().Contains(grid_pos):
+                    return
+                x, y = self.schedule.grid_panel.CalcUnscrolledPosition(grid_pos)
+                day = self.schedule.day_index_from_x(x)
+                minutes = self.schedule.minutes_from_y(y)
                 start_time = self.schedule.datetime_from_grid(day, minutes)
                 self.paste_event(start_time)
                 return
