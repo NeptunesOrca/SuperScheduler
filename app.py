@@ -128,7 +128,7 @@ class ScheduleCanvas(wx.Panel):
         layout.Add(self.header_panel, 0, wx.EXPAND)
         layout.Add(self.grid_panel, 1, wx.EXPAND)
         self.SetSizer(layout)
-        self.header_panel.SetMinSize((-1, self.header_height))
+        self.header_panel.SetMinSize(wx.Size(-1, self.header_height))
 
 
     def set_week(self, week_start: date) -> None:
@@ -153,7 +153,7 @@ class ScheduleCanvas(wx.Panel):
     def update_virtual_size(self) -> None:
         available_width = max(self.GetClientSize().width - self.time_width, 0)
         self.day_width = max(80, available_width // 7)
-        self.grid_panel.SetVirtualSize((self.time_width + self.day_width * 7, self.row_height * 24 + 12))
+        self.grid_panel.SetVirtualSize(wx.Size(self.time_width + self.day_width * 7, self.row_height * 24 + 12))
 
     def on_double_click(self, event: wx.MouseEvent) -> None:
         x, y = self.grid_panel.CalcUnscrolledPosition(event.GetPosition())
@@ -240,6 +240,8 @@ class ScheduleCanvas(wx.Panel):
         if self.drag_started and self.pending_drag_event and self.drag_original_start and self.drag_original_end:
             if self.grid_panel.HasCapture():
                 self.grid_panel.ReleaseMouse()
+            elif self.HasCapture():
+                self.ReleaseMouse()
             selected_event = self.pending_drag_event
             original_start = self.drag_original_start
             original_end = self.drag_original_end
@@ -258,7 +260,9 @@ class ScheduleCanvas(wx.Panel):
         x, y = self.grid_panel.CalcUnscrolledPosition(event.GetPosition())
         selected_event = self.hit_test_event(x, y)
 
-        if self.HasCapture():
+        if self.grid_panel.HasCapture():
+            self.grid_panel.ReleaseMouse()
+        elif self.HasCapture():
             self.ReleaseMouse()
         self.clear_drag_state()
 
@@ -299,8 +303,8 @@ class ScheduleCanvas(wx.Panel):
         if abs(x - start_x) < 4 and abs(y - start_y) < 4:
             return
         self.drag_started = True
-        if not self.HasCapture():
-            self.CaptureMouse()
+        if not self.grid_panel.HasCapture():
+            self.grid_panel.CaptureMouse()
 
     def update_drag_preview(self, x: int, y: int) -> None:
         if not self.pending_drag_event or not self.drag_original_start or not self.drag_original_end:
@@ -413,7 +417,8 @@ class ScheduleCanvas(wx.Panel):
         dc.Clear()
 
         scroll_x = self.grid_panel.GetScrollPos(wx.HORIZONTAL)
-        pixels_per_unit = self.grid_panel.GetScrollPixelsPerUnit(wx.HORIZONTAL)
+        scroll_pixels = self.grid_panel.GetScrollPixelsPerUnit()
+        pixels_per_unit = scroll_pixels[0] if isinstance(scroll_pixels, tuple) else scroll_pixels.GetWidth()
         dc.SetDeviceOrigin(-scroll_x * pixels_per_unit, 0)
         self.draw_headers(dc)
 
@@ -609,7 +614,7 @@ class MonthCalendarCanvas(wx.ScrolledWindow):
         available_width = max(self.GetClientSize().width, 0)
         self.cell_width = max(118, available_width // 7)
         self.cell_height = max(96, (max(self.GetClientSize().height, 620) - self.header_height) // 6)
-        self.SetVirtualSize((self.cell_width * 7, self.header_height + self.cell_height * 6))
+        self.SetVirtualSize(wx.Size(self.cell_width * 7, self.header_height + self.cell_height * 6))
 
     def on_left_down(self, event: wx.MouseEvent) -> None:
         x, y = self.CalcUnscrolledPosition(event.GetPosition())
@@ -872,7 +877,7 @@ class TaskPanel(wx.Panel):
         try:
             if self.task_list.HasCapture():
                 self.task_list.ReleaseMouse()
-        except wx.wxAssertionError:
+        except Exception:
             pass
         event.Skip()
 
