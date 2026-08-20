@@ -998,12 +998,14 @@ class TaskPanel(wx.Panel):
     def toggle_task(self, event: wx.CommandEvent) -> None:
         index = event.GetSelection()
         selectedTask = self.tasks[index]
-        selectedTask.done = self.task_list.IsChecked(index)
-        if selectedTask.done and (selectedTask.recurrence is not None) and (not selectedTask.alreadyRecurred):
-            copied_task = selectedTask.copy()
-            print("Copied task: ", copied_task.title, ", copy is done?", copied_task.done)
-            self.add_task(copied_task)
-            selectedTask.alreadyRecurred = True
+        if (not selectedTask.done) and self.task_list.IsChecked(index):
+            copied =selectedTask.complete()
+            if copied is not None:
+                self.tasks.append(copied)
+        elif selectedTask.done and not self.task_list.IsChecked(index):
+            selectedTask.done = False            
+            
+        
         self.refresh()
         self.on_change()
     
