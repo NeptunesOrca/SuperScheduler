@@ -39,7 +39,6 @@ class TaskItem:
         if copyFresh:
             copied.done = False
         if handleRecurrence and (self.recurrence is not None):
-            copied = copy.deepcopy(self)
             oldRecurrance = self.recurrence
             copied.recurrence = Recurrence(oldRecurrance.end+timedelta(days=1), oldRecurrance.duration, True, oldRecurrance.units)
             if self.due is not None:
