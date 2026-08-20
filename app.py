@@ -930,7 +930,7 @@ class TaskPanel(wx.Panel):
             # Delete task but handle recurrence
             if task.recurrence is not None:
                 delete_w_reccur_id = wx.Window.NewControlId()
-                menu.Append(delete_w_reccur_id, "Delete & Recur Task")
+                menu.Append(delete_w_reccur_id, "Delete And Recur Task")
                 menu.Bind(wx.EVT_MENU, lambda _event: self.delete_selected(_event, True), id=delete_w_reccur_id)
 
 
