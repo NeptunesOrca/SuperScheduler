@@ -301,6 +301,20 @@ class TaskDialog(wx.Dialog):
             due = datetime.combine(due_date, datetime.min.time()).replace(tzinfo=local_tz())
             self.task.due = due
 
+        if self.task.recurrence:
+            recurrdate = self.task.due
+            recurrAtEnd = True
+            if not recurrdate:
+                recurrAtEnd = False
+                recurrdate = self.task.created
+                if recurrdate != self.task.recurrence.start:
+                    self.task.recurrence.start = recurrdate
+            elif self.task.recurrence.end != recurrdate:
+                self.task.recurrence.end = recurrdate
+    
+            duration, unit = self.recurrence_duration.GetValue()
+            self.task.recurrence.edit(duration, keepStartDate=not recurrAtEnd, units=unit)
+
         return self.task
 
 
