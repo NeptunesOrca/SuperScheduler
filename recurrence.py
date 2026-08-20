@@ -17,7 +17,12 @@ class Recurrence:
     def isExpired(self) -> bool:
         return datetime.now() > self.end
 
-    def editDuration(self, new_duration : int, keepStartDate : bool = True):
+    def edit(self, new_duration : int, keepStartDate : bool = True, units : TimeUnits | None = None):
+        # Set the units first (if not provided, keep them the same)
+        if units is not None:
+            self.units = units
+
+        # Handle the duration and update either the start or end date
         self.duration = new_duration
         if keepStartDate:
             self.end = increment_datetime(self.start, self.duration, self.units)
