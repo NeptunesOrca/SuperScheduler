@@ -947,9 +947,10 @@ class TaskPanel(wx.Panel):
         added_tasks = 0
         for i in range(len(tasks)):
             task = self.tasks[i]
-            if (not task.done) and (task.recurrence is not None) and ((task.due is not None) and (task.due < datetime.today().astimezone())):
+            if (not task.done) and (not task.alreadyRecurred) and (task.recurrence is not None) and ((task.due is not None) and (task.due < datetime.today().astimezone())):
                 print("Adding new task from recurrence: ", task.title, ", due: ", task.due, ", recurrence: ", task.recurrence, ", done: ", task.done)
                 self.add_task(task.copy())
+                task.alreadyRecurred = True
                 added_tasks +=1
         print("Added new tasks: ", added_tasks)
         self.refresh()
@@ -998,10 +999,11 @@ class TaskPanel(wx.Panel):
         index = event.GetSelection()
         selectedTask = self.tasks[index]
         selectedTask.done = self.task_list.IsChecked(index)
-        if selectedTask.done and (selectedTask.recurrence is not None):
+        if selectedTask.done and (selectedTask.recurrence is not None) and (not selectedTask.alreadyRecurred):
             copied_task = selectedTask.copy()
             print("Copied task: ", copied_task.title, ", copy is done?", copied_task.done)
             self.add_task(copied_task)
+            selectedTask.alreadyRecurred = True
         self.refresh()
         self.on_change()
     
