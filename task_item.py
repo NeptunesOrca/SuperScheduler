@@ -17,6 +17,19 @@ class TaskItem:
     recurrence : Recurrence | None = None
     alreadyRecurred : bool = False
 
+    def complete(self) -> None | TaskItem:
+        # Check that it hasn't already been completed
+        if self.done:
+            return None
+        self.done = True
+
+        # Handle recurrence
+        if (self.recurrence is not None) and (not self.alreadyRecurred):
+            copied_task = self.copy()
+            print("Copied task: ", copied_task.title, ", copy is done?", copied_task.done)
+            self.alreadyRecurred = True
+            return copied_task
+
     def copy(self, handleRecurrence : bool = True, copyFresh = True) -> "TaskItem":
         '''
         Creates a unique copy of the TaskItem, with a few automatic handling options
