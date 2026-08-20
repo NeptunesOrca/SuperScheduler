@@ -15,6 +15,7 @@ class TaskItem:
     due: datetime | None = None
     priority: int = 0
     recurrence : Recurrence | None = None
+    alreadyRecurred : bool = False
 
     def copy(self, handleRecurrence : bool = True, copyFresh = True) -> "TaskItem":
         '''
@@ -38,6 +39,7 @@ class TaskItem:
         copied.task_id = str(uuid.uuid4())
         if copyFresh:
             copied.done = False
+            copied.alreadyRecurred = False
         if handleRecurrence and (self.recurrence is not None):
             oldRecurrance = self.recurrence
             copied.recurrence = Recurrence(oldRecurrance.end+timedelta(days=1), oldRecurrance.duration, True, oldRecurrance.units)
@@ -48,14 +50,15 @@ class TaskItem:
     @classmethod
     def from_dict(cls, payload: dict) -> "TaskItem":
         return cls(
-            # Field       | Value                                     | Default
-            task_id=        payload.get("task_id",                      str(uuid.uuid4())),
-            created=        parse_datetime(payload.get("created",       datetime.now().isoformat())),
-            title=          payload.get("title",                        "Untitled task"),
-            done=           payload.get("done",                         False),
-            due=            parse_datetime_or_none(payload.get("due", "None")),
-            priority=       payload.get("priority",                     0),
-            recurrence=    deserialize_recurrence_or_none(payload.get("recurrence", "None")),
+            # Field       | Value                                                     | Default
+            task_id=        payload.get("task_id",                                      str(uuid.uuid4())),
+            created=        parse_datetime(payload.get("created",                       datetime.now().isoformat())),
+            title=          payload.get("title",                                        "Untitled task"),
+            done=           payload.get("done",                                         False),
+            due=            parse_datetime_or_none(payload.get("due",                   "None")),
+            priority=       payload.get("priority",                                     0),
+            recurrence=     deserialize_recurrence_or_none(payload.get("recurrence",    "None")),
+            alreadyRecurred=payload.get("alreadyRecurred",                              False),
         )
 
     def to_dict(self) -> dict:
@@ -67,4 +70,5 @@ class TaskItem:
             "due": serialize_datetime_or_none(self.due),
             "priority": self.priority,
             "recurrence": serialize_recurrence_or_none(self.recurrence),
+            "alreadyRecurred": self.alreadyRecurred,
         }
