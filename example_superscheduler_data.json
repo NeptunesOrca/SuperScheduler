@@ -1,0 +1,374 @@
+{
+  "events": [
+    {
+      "event_id": "ecba633e-7443-4554-9c73-cd80a0039b98",
+      "title": "Thanksgiving",
+      "start": "2026-10-12T16:00:00-06:00",
+      "end": "2026-10-12T21:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "At the Smith's",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "0b08bb65-262e-4cc8-870c-b26f84fb865d",
+      "title": "Sprint Zoom Meeting",
+      "start": "2026-10-13T08:00:00-06:00",
+      "end": "2026-10-13T09:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "62868c4c-6024-46b4-9298-e3ee6455c953",
+      "title": "GreatEsc iss138",
+      "start": "2026-10-13T11:00:00-06:00",
+      "end": "2026-10-13T13:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "556f2c17-6e48-4bf4-859a-8d6b2ea4336f"
+    },
+    {
+      "event_id": "c20b2d0e-5a97-4a07-a1ee-76a9dcee586f",
+      "title": "Lunch with Sam",
+      "start": "2026-10-13T13:00:00-06:00",
+      "end": "2026-10-13T14:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "0cac3853-78f9-4a96-b39d-068029f468d3",
+      "title": "GreatEsc unit tests",
+      "start": "2026-10-13T14:00:00-06:00",
+      "end": "2026-10-13T17:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "e65bddd4-438c-41c5-a738-06cf83ce579d"
+    },
+    {
+      "event_id": "acfa29d4-d187-4b4d-bba6-6dbc77a51a90",
+      "title": "Dentist",
+      "start": "2026-10-14T15:00:00-06:00",
+      "end": "2026-10-14T17:30:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "92b5b635-a6d4-46fd-849b-907855547af3",
+      "title": "Coaching",
+      "start": "2026-10-14T18:00:00-06:00",
+      "end": "2026-10-14T20:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "98fef355-a139-4dbb-95a9-39a8d0f02030",
+      "title": "Coaching",
+      "start": "2026-10-16T18:00:00-06:00",
+      "end": "2026-10-16T20:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "b4166ede-daa2-49e8-82d0-273e1718cd67",
+      "title": "Tortler iss43",
+      "start": "2026-10-14T08:00:00-06:00",
+      "end": "2026-10-14T09:30:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "7d91f0a0-e1f7-4c2c-a93b-32ffd020c766"
+    },
+    {
+      "event_id": "5f7566bd-3d7e-4773-bc1a-664425c44e7d",
+      "title": "Tortler iss43",
+      "start": "2026-10-14T10:30:00-06:00",
+      "end": "2026-10-14T12:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "7d91f0a0-e1f7-4c2c-a93b-32ffd020c766"
+    },
+    {
+      "event_id": "99b07fa3-1b6e-4c11-ab9a-8033d3b946ca",
+      "title": "Check emails",
+      "start": "2026-10-13T09:00:00-06:00",
+      "end": "2026-10-13T10:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "a1974ba2-5ac6-40f9-ab12-952264285b6b"
+    },
+    {
+      "event_id": "da085d84-0298-4476-bc8c-740f65810f6f",
+      "title": "Check emails",
+      "start": "2026-10-14T09:30:00-06:00",
+      "end": "2026-10-14T10:30:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "9ffc0750-0952-4cd2-9f9e-c2903aeac5fd"
+    },
+    {
+      "event_id": "d5999d40-0edd-4d63-85f4-c6b1eb9c5d9e",
+      "title": "Check emails",
+      "start": "2026-10-15T08:00:00-06:00",
+      "end": "2026-10-15T09:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "4cc463ff-a11b-43b7-839f-d196c3803b43"
+    },
+    {
+      "event_id": "3ed87998-bf1b-4170-b31b-64fd7edc6081",
+      "title": "Check emails",
+      "start": "2026-10-16T10:30:00-06:00",
+      "end": "2026-10-16T11:30:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "d863d62b-e433-4ded-8da2-986b9fb042c1"
+    },
+    {
+      "event_id": "21de0fb5-8536-4068-89bd-c0da4a15159d",
+      "title": "GreatEsc Refactor",
+      "start": "2026-10-16T11:30:00-06:00",
+      "end": "2026-10-16T15:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "4dd0e2d0-7dc0-4886-b9a9-32f9f0aa0018"
+    },
+    {
+      "event_id": "94dc9396-5591-4daa-a4fc-27e05efcbe25",
+      "title": "Team Lunch",
+      "start": "2026-10-16T15:00:00-06:00",
+      "end": "2026-10-16T17:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "9a6e7660-1923-4041-9494-dbf1f91d0e89",
+      "title": "Marissa!!! <3",
+      "start": "2026-10-15T17:30:00-06:00",
+      "end": "2026-10-15T20:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "4d9a061f-83d0-4f4e-be5b-9d487941dc51",
+      "title": "GreatEsc iss138",
+      "start": "2026-10-15T09:00:00-06:00",
+      "end": "2026-10-15T10:45:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "556f2c17-6e48-4bf4-859a-8d6b2ea4336f"
+    },
+    {
+      "event_id": "e7a331ba-4165-48a0-88f8-6a165fc11ae4",
+      "title": "Buy Groceries",
+      "start": "2026-10-13T17:45:00-06:00",
+      "end": "2026-10-13T18:45:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "4f89af15-f04a-4dce-9a13-df7f5cbd448c"
+    },
+    {
+      "event_id": "f723a0b6-6409-4d5c-a162-7a1d37ecd3e5",
+      "title": "Zoo Date",
+      "start": "2026-10-17T12:00:00-06:00",
+      "end": "2026-10-17T19:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "865b16e7-3281-4681-ae3f-b6414c80a9d3",
+      "title": "Coaching",
+      "start": "2026-10-18T11:30:00-06:00",
+      "end": "2026-10-18T12:30:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "0928e49f-bc0b-4cc6-b236-f54d2d102d78",
+      "title": "Tortler Stakeholders",
+      "start": "2026-10-16T08:00:00-06:00",
+      "end": "2026-10-16T10:30:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "c228bc26-2c29-4214-9fd0-c2a784284de1",
+      "title": "GreatEsc iss146",
+      "start": "2026-10-15T11:00:00-06:00",
+      "end": "2026-10-15T13:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "4f363acf-6ee7-491a-b3f7-30c487e4b685"
+    },
+    {
+      "event_id": "5426124c-0d0f-438c-a52d-825ca0a42c6a",
+      "title": "GreatEsc Code Review",
+      "start": "2026-10-14T12:30:00-06:00",
+      "end": "2026-10-14T14:30:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": "cba89d00-1bb6-4eaa-8f0f-389e97176235"
+    },
+    {
+      "event_id": "81a098b5-f77f-4b70-b25a-96d202d3691b",
+      "title": "R&D All Hands",
+      "start": "2026-10-15T13:00:00-06:00",
+      "end": "2026-10-15T16:00:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    },
+    {
+      "event_id": "53a2f474-13e7-4bb4-9400-48d4823988f5",
+      "title": "Evening Service",
+      "start": "2026-10-18T16:00:00-06:00",
+      "end": "2026-10-18T17:30:00-06:00",
+      "isGoogleLinked": false,
+      "description": "",
+      "linked_task_id": null
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "556f2c17-6e48-4bf4-859a-8d6b2ea4336f",
+      "created": "2026-10-15T23:34:35.066723",
+      "title": "GreatEsc iss138",
+      "done": false,
+      "due": "None",
+      "priority": 0,
+      "recurrence": null,
+      "alreadyRecurred": false
+    },
+    {
+      "task_id": "4f363acf-6ee7-491a-b3f7-30c487e4b685",
+      "created": "2026-10-15T23:36:11.786779",
+      "title": "GreatEsc iss146",
+      "done": false,
+      "due": "None",
+      "priority": 0,
+      "recurrence": null,
+      "alreadyRecurred": false
+    },
+    {
+      "task_id": "7d91f0a0-e1f7-4c2c-a93b-32ffd020c766",
+      "created": "2026-10-15T23:37:56.609252",
+      "title": "Tortler iss43",
+      "done": false,
+      "due": "None",
+      "priority": 0,
+      "recurrence": null,
+      "alreadyRecurred": false
+    },
+    {
+      "task_id": "4f89af15-f04a-4dce-9a13-df7f5cbd448c",
+      "created": "2026-10-15T23:38:18.567006",
+      "title": "Buy Groceries",
+      "done": true,
+      "due": "None",
+      "priority": 0,
+      "recurrence": null,
+      "alreadyRecurred": false
+    },
+    {
+      "task_id": "e65bddd4-438c-41c5-a738-06cf83ce579d",
+      "created": "2026-10-15T23:41:23.820748",
+      "title": "GreatEsc unit tests",
+      "done": false,
+      "due": "None",
+      "priority": 0,
+      "recurrence": null,
+      "alreadyRecurred": false
+    },
+    {
+      "task_id": "a1974ba2-5ac6-40f9-ab12-952264285b6b",
+      "created": "2026-10-15T23:45:11.846912",
+      "title": "Check emails",
+      "done": true,
+      "due": "2026-10-13T00:00:00-06:00",
+      "priority": 0,
+      "recurrence": {
+        "start": "2026-10-12T00:00:00-06:00",
+        "duration": 1,
+        "units": "DAYS"
+      },
+      "alreadyRecurred": true
+    },
+    {
+      "task_id": "9ffc0750-0952-4cd2-9f9e-c2903aeac5fd",
+      "created": "2026-10-15T23:45:11.846912",
+      "title": "Check emails",
+      "done": true,
+      "due": "2026-10-14T00:00:00-06:00",
+      "priority": 0,
+      "recurrence": {
+        "start": "2026-10-14T00:00:00-06:00",
+        "duration": 1,
+        "units": "DAYS"
+      },
+      "alreadyRecurred": true
+    },
+    {
+      "task_id": "4cc463ff-a11b-43b7-839f-d196c3803b43",
+      "created": "2026-10-15T23:45:11.846912",
+      "title": "Check emails",
+      "done": false,
+      "due": "2026-10-15T00:00:00-06:00",
+      "priority": 0,
+      "recurrence": {
+        "start": "2026-10-16T00:00:00-06:00",
+        "duration": 1,
+        "units": "DAYS"
+      },
+      "alreadyRecurred": false
+    },
+    {
+      "task_id": "d863d62b-e433-4ded-8da2-986b9fb042c1",
+      "created": "2026-10-15T23:45:11.846912",
+      "title": "Check emails",
+      "done": false,
+      "due": "2026-10-16T00:00:00-06:00",
+      "priority": 0,
+      "recurrence": {
+        "start": "2026-10-18T00:00:00-06:00",
+        "duration": 1,
+        "units": "DAYS"
+      },
+      "alreadyRecurred": false
+    },
+    {
+      "task_id": "4dd0e2d0-7dc0-4886-b9a9-32f9f0aa0018",
+      "created": "2026-10-15T23:47:57.899582",
+      "title": "GreatEsc Refactor",
+      "done": false,
+      "due": "None",
+      "priority": 0,
+      "recurrence": {
+        "start": "2026-10-15T23:47:57.899582",
+        "duration": 1,
+        "units": "WEEKS"
+      },
+      "alreadyRecurred": false
+    },
+    {
+      "task_id": "cba89d00-1bb6-4eaa-8f0f-389e97176235",
+      "created": "2026-10-15T23:54:01.517135",
+      "title": "GreatEsc Code Review",
+      "done": false,
+      "due": "None",
+      "priority": 0,
+      "recurrence": {
+        "start": "2026-10-15T23:54:01.517135",
+        "duration": 1,
+        "units": "DAYS"
+      },
+      "alreadyRecurred": false
+    }
+  ]
+}
